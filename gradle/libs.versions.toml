@@ -1,0 +1,107 @@
+# Version catalog is a central place for you to declare and version dependencies
+# https://docs.gradle.org/current/userguide/platforms.html#sub:version-catalog
+# https://docs.gradle.org/current/userguide/platforms.html#sub::toml-dependencies-format
+
+[versions]
+kotlin = "2.3.0"
+ktlint = "14.0.1"
+shadow = "9.1.0"
+dokka = "2.0.0"
+
+kotlinxDatetime = "0.7.1"
+kotlinxSerializationJSON = "1.9.0"
+kotlinxCoroutines = "1.10.2"
+
+spring-boot = "4.0.0"
+spring-deps = "1.1.7"
+
+slf4j = "2.0.16"
+log4j = "2.24.3"
+disruptor = "4.0.0"
+
+jsr305 = "3.0.2"
+guava = "33.4.7-jre"
+gson = "2.13.1"
+commons-io = "2.19.0"
+commons-lang3 = "3.20.0"
+commons-collections4 = "4.5.0"
+caffeine = "3.1.8"
+
+tobato = "1.27.2"
+kaptcha = "2.3.3"
+pagehelper-boot = "2.0.0"
+druid = "1.2.23"
+dynamic-ds = "4.3.1"
+velocity = "2.3"
+fastjson = "2.0.57"
+jjwt = "0.9.1"
+minio = "8.2.2"
+poi = "5.5.0"
+springdoc = "1.6.9"
+transmittable = "2.14.4"
+
+junit5 = "5.10.0"
+mockito = "5.13.0"
+awaitility = "4.2.2"
+
+
+
+[libraries]
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+ktlint-gradle-plugin = { module = "org.jlleitschuh.gradle.ktlint:org.jlleitschuh.gradle.ktlint.gradle.plugin", version.ref = "ktlint" }
+kotlin-serialization-gradle-plugin = { module = "org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin", version.ref = "kotlin" }
+dokka-gradle-plugin = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
+shadow-gradle-plugin = { module = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin", version.ref = "shadow" }
+kotlin-spring-gradle-plugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "kotlin" }
+spring-boot-gradle-plugin = { module = "org.springframework.boot:org.springframework.boot.gradle.plugin", version.ref = "spring-boot" }
+spring-dependency-management-gradle-plugin = { module = "io.spring.dependency-management:io.spring.dependency-management.gradle.plugin", version.ref = "spring-deps" }
+
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
+kotlinx-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJSON" }
+kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+
+findbugs = { module = "com.google.code.findbugs:jsr305", version.ref = "jsr305" }
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
+gson = {module = "com.google.code.gson:gson", version.ref = "gson"}
+commons-io = {module = "commons-io:commons-io", version.ref = "commons-io"}
+commons-lang3 = {module = "org.apache.commons:commons-lang3", version.ref = "commons-lang3"}
+commons-collections4 = {module = "org.apache.commons:commons-collections4", version.ref = "commons-collections4"}
+caffeine = {module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine"}
+
+
+spring-boot-starter-validation = {module = "org.springframework.boot:spring-boot-starter-validation"}
+spring-boot-starter-data-redis = {module = "org.springframework.boot:spring-boot-starter-data-redis"}
+spring-boot-starter-autoconfigure = {module = "org.springframework.boot:spring-boot-starter-autoconfigure"}
+spring-boot-starter-actuator = {module = "org.springframework.boot:spring-boot-starter-actuator"}
+
+spring-cloud-starter-gateway-server-webflux = {module = "org.springframework.cloud:spring-cloud-starter-gateway-server-webflux"}
+spring-cloud-starter-alibaba-nacos-discovery = {module = "com.alibaba.cloud:spring-cloud-starter-alibaba-nacos-discovery"}
+spring-cloud-starter-alibaba-nacos-config = {module = "com.alibaba.cloud:spring-cloud-starter-alibaba-nacos-config"}
+spring-cloud-starter-alibaba-sentinel = {module = "com.alibaba.cloud:spring-cloud-starter-alibaba-sentinel"}
+spring-cloud-starter-openfeign = {module = "org.springframework.cloud:spring-cloud-starter-openfeign"}
+spring-cloud-starter-loadbalancer = {module = "org.springframework.cloud:spring-cloud-starter-loadbalancer"}
+
+fastjson2 = {module = "com.alibaba.fastjson2:fastjson2", version.ref = "fastjson"}
+fastdfs-client = {module = "com.github.tobato:fastdfs-client", version.ref = "tobato"}
+springdoc = {module = "org.springdoc:springdoc-openapi-ui", version.ref = "springdoc"}
+kaptcha = {module = "pro.fessional:kaptcha", version.ref = "kaptcha"}
+pagehelper = {module = "com.github.pagehelper:pagehelper-spring-boot-starter", version.ref = "pagehelper-boot"}
+poi-ooxml = {module = "org.apache.poi:poi-ooxml", version.ref = "poi"}
+velocity = {module = "org.apache.velocity:velocity-engine-core", version.ref = "velocity"}
+jjwt = {module = "io.jsonwebtoken:jjwt", version.ref = "jjwt"}
+transmittable = {module = "com.alibaba:transmittable-thread-local", version.ref = "transmittable"}
+
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit5" }
+junit-jupiter-params = { module = "org.junit.jupiter:junit-jupiter-params", version.ref = "junit5" }
+mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version.ref = "mockito" }
+awaitility = { module = "org.awaitility:awaitility-kotlin", version.ref = "awaitility" }
+
+
+# Libraries can be bundled together for easier import
+[bundles]
+kotlinx-ecosystem = ["kotlinx-datetime", "kotlinx-serialization", "kotlinx-coroutines"]
+junit5-ecosystem = ["junit-jupiter", "junit-jupiter-params", "mockito-junit-jupiter", "awaitility"]
+
+[plugins]
+kotlinPluginSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }

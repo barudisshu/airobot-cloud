@@ -1,0 +1,170 @@
+services:
+  airobot-nacos:
+    container_name: airobot-nacos
+    build:
+      context: ./nacos
+      dockerfile: Dockerfile
+    environment:
+      - PREFER_HOST_MODE=hostname
+      - MODE=standalone
+      - NACOS_AUTH_ENABLE=true
+      - NACOS_AUTH_TOKEN=U2VjcmV0S2V5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5
+      - NACOS_AUTH_ENABLE=true
+      - NACOS_AUTH_CACHE_ENABLE=true
+      - NACOS_AUTH_IDENTITY_KEY=serverIdentity
+      - NACOS_AUTH_IDENTITY_VALUE=security
+    volumes:
+      - ./nacos/conf/application.properties:/home/nacos/conf/application.properties
+    ports:
+      - "7848:7848"
+      - "8181:8080"
+      - "8848:8848"
+      - "9848:9848"
+      - "9849:9849"
+    depends_on:
+      airobot-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8848/nacos/actuator/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+  airobot-postgres:
+    container_name: airobot-postgres
+    image: postgres:latest
+    build:
+      context: ./postgresql
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgresql/data:/var/lib/postgresql/data
+      - ./postgresql/db/define-data-scheme.sql:/docker-entrypoint-initdb.d/define-data-scheme.sql
+      - ./postgresql/db/define-data.sql:/docker-entrypoint-initdb.d/define-data.sql
+      - ./postgresql/db/define-data-test.sql:/docker-entrypoint-initdb.d/define-data-test.sql
+      - ./postgresql/db/define-config-scheme.sql:/docker-entrypoint-initdb.d/define-config-scheme.sql
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "postgres", "-d", "airobot-cloud" ]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'P@ssw0rd'
+      PGDATA: "/var/lib/postgresql/data"
+      POSTGRES_DB: 'airobot-cloud'
+      SCHEMA: 'public'
+  airobot-redis:
+    container_name: airobot-redis
+    image: redis
+    build:
+      context: ./redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis/conf/redis.conf:/home/airobot/redis/redis.conf
+    command: redis-server /home/airobot/redis/redis.conf
+  airobot-nginx:
+    container_name: airobot-nginx
+    image: nginx
+    build:
+      context: ./nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/html/dist:/home/airobot/projects/airobot-ui
+      - ./nginx/conf/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/logs:/var/log/nginx
+      - ./nginx/conf.d:/etc/nginx/conf.d
+    depends_on:
+      - airobot-gateway
+    links:
+      - airobot-gateway
+  airobot-gateway:
+    container_name: airobot-gateway
+    build:
+      context: ./airobot/gateway
+      dockerfile: Dockerfile
+      no_cache: true
+    ports:
+      - "8080:8080"
+    depends_on:
+      - airobot-redis
+    links:
+      - airobot-redis
+    environment:
+      NACOS_ADDR: airobot-nacos:8848
+  airobot-auth:
+    container_name: airobot-auth
+    build:
+      context: ./airobot/auth
+      dockerfile: Dockerfile
+      no_cache: true
+    ports:
+      - "9200:9200"
+    depends_on:
+      - airobot-redis
+    links:
+      - airobot-redis
+    environment:
+      NACOS_ADDR: airobot-nacos:8848
+  airobot-modules-system:
+    container_name: airobot-modules-system
+    build:
+      context: ./airobot/modules/system
+      dockerfile: Dockerfile
+      no_cache: true
+    ports:
+      - "9201:9201"
+    depends_on:
+      - airobot-redis
+      - airobot-postgres
+    links:
+      - airobot-redis
+      - airobot-postgres
+    environment:
+      NACOS_ADDR: airobot-nacos:8848
+  airobot-modules-gen:
+    container_name: airobot-modules-gen
+    build:
+      context: ./airobot/modules/gen
+      dockerfile: Dockerfile
+      no_cache: true
+    ports:
+      - "9202:9202"
+    depends_on:
+      - airobot-postgres
+    links:
+      - airobot-postgres
+    environment:
+      NACOS_ADDR: airobot-nacos:8848
+  airobot-modules-job:
+    container_name: airobot-modules-job
+    build:
+      context: ./airobot/modules/job
+      dockerfile: Dockerfile
+      no_cache: true
+    ports:
+      - "9203:9203"
+    depends_on:
+      - airobot-postgres
+    links:
+      - airobot-postgres
+  airobot-modules-file:
+    container_name: airobot-modules-file
+    build:
+      context: ./airobot/modules/file
+      dockerfile: Dockerfile
+      no_cache: true
+    ports:
+      - "9300:9300"
+    volumes:
+      - ./airobot/uploadPath:/home/airobot/uploadPath
+  airobot-visual-monitor:
+    container_name: airobot-visual-monitor
+    build:
+      context: ./airobot/visual/monitor
+      dockerfile: Dockerfile
+      no_cache: true
+    ports:
+      - "9100:9100"
