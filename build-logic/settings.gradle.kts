@@ -3,6 +3,10 @@ pluginManagement {
     gradlePluginPortal()
     google()
     mavenCentral()
+    maven {
+      url = uri("https://maven.pkg.github.com/alibaba/spring-cloud-alibaba")
+    }
+    mavenLocal()
   }
 }
 
@@ -14,6 +18,10 @@ dependencyResolutionManagement {
     google()
     mavenCentral()
     gradlePluginPortal()
+    maven {
+      url = uri("https://maven.pkg.github.com/alibaba/spring-cloud-alibaba")
+    }
+    mavenLocal()
   }
 
   // Reuse the version catalog from the main build.

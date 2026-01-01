@@ -27,9 +27,14 @@ services:
     healthcheck:
       test: [ "CMD", "curl", "-f", "http://localhost:8848/nacos/actuator/health" ]
       interval: 30s
-      timeout: 10s
-      retries: 3
+      timeout: 30s
+      retries: 5
       start_period: 60s
+  airobot-sentinel:
+    container_name: airobot-sentinel
+    image: bladex/sentinel-dashboard
+    ports:
+      - "8858:8858"
   airobot-postgres:
     container_name: airobot-postgres
     image: postgres:latest
@@ -38,15 +43,16 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./postgresql/data:/var/lib/postgresql/data
-      - ./postgresql/db/define-data-scheme.sql:/docker-entrypoint-initdb.d/define-data-scheme.sql
-      - ./postgresql/db/define-data.sql:/docker-entrypoint-initdb.d/define-data.sql
-      - ./postgresql/db/define-data-test.sql:/docker-entrypoint-initdb.d/define-data-test.sql
-      - ./postgresql/db/define-config-scheme.sql:/docker-entrypoint-initdb.d/define-config-scheme.sql
+      - ./postgresql/db/__001_define-system-scheme.sql:/docker-entrypoint-initdb.d/01-define-system-scheme.sql
+      - ./postgresql/db/__001_define-system-data.sql:/docker-entrypoint-initdb.d/02-define-system-data.sql
+      - ./postgresql/db/__002_define-nacos-scheme.sql:/docker-entrypoint-initdb.d/03-define-nacos-scheme.sql
+      - ./postgresql/db/__002_define-nacos-data.sql:/docker-entrypoint-initdb.d/04-define-nacos-data.sql
+      - ./postgresql/db/__003_define-quartz-scheme.sql:/docker-entrypoint-initdb.d/05-define-quartz-scheme.sql
+      - ./postgresql/db/__003_define-quartz-data.sql:/docker-entrypoint-initdb.d/06-define-quartz-data.sql
     healthcheck:
       test: [ "CMD", "pg_isready", "-U", "postgres", "-d", "airobot-cloud" ]
       interval: 5s
-      timeout: 10s
+      timeout: 20s
       retries: 5
     environment:
       POSTGRES_USER: 'postgres'

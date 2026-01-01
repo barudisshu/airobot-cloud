@@ -1,0 +1,2 @@
+com.airobot.common.log.service.AsyncLogService
+com.airobot.common.log.aspect.LogAspect

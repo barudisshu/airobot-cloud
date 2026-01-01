@@ -13,28 +13,28 @@ cp ../__data_source/** ./postgresql/db
 
 # copy html
 echo "begin copy html "
-cp -r ../airobot-ui/dist/** ./nginx/html/dist
+cp -r ../airobot-ui/dist/** ./nginx/html/dist || exit
 
 
 # copy jar
 echo "begin copy airobot-gateway "
-cp ../airobot-gateway/target/airobot-gateway.jar ./airobot/gateway/jar
+cp ../airobot-gateway/target/airobot-gateway.jar ./airobot/gateway/jar || exit
 
 echo "begin copy airobot-auth "
-cp ../airobot-auth/target/airobot-auth.jar ./airobot/auth/jar
+cp ../airobot-auth/target/airobot-auth.jar ./airobot/auth/jar || exit
 
 echo "begin copy airobot-visual "
-cp ../airobot-visual/airobot-monitor/target/airobot-visual-monitor.jar  ./airobot/visual/monitor/jar
+cp ../airobot-visual/airobot-monitor/target/airobot-visual-monitor.jar  ./airobot/visual/monitor/jar || exit
 
 echo "begin copy airobot-modules-system "
-cp ../airobot-modules/airobot-system/target/airobot-modules-system.jar ./airobot/modules/system/jar
+cp ../airobot-modules/airobot-system/target/airobot-modules-system.jar ./airobot/modules/system/jar || exit
 
 echo "begin copy airobot-modules-file "
-cp ../airobot-modules/airobot-file/target/airobot-modules-file.jar ./airobot/modules/file/jar
+cp ../airobot-modules/airobot-file/target/airobot-modules-file.jar ./airobot/modules/file/jar || exit
 
 echo "begin copy airobot-modules-job "
-cp ../airobot-modules/airobot-job/target/airobot-modules-job.jar ./airobot/modules/job/jar
+cp ../airobot-modules/airobot-job/target/airobot-modules-job.jar ./airobot/modules/job/jar || exit
 
 echo "begin copy airobot-modules-gen "
-cp ../airobot-modules/airobot-gen/target/airobot-modules-gen.jar ./airobot/modules/gen/jar
+cp ../airobot-modules/airobot-gen/target/airobot-modules-gen.jar ./airobot/modules/gen/jar || exit
 

@@ -27,7 +27,7 @@ port(){
 
 # 启动基础环境（必须）
 base(){
-	docker compose up -d airobot-postgres airobot-redis airobot-nacos
+	docker compose up -d airobot-postgres airobot-redis airobot-nacos airobot-sentinel
 }
 
 # 启动程序模块（必须）
@@ -42,7 +42,8 @@ stop(){
 
 # 删除所有环境/模块
 rm(){
-	docker compose rm
+	docker compose down -v
+	docker volume prune -f
 	docker rmi docker-airobot-modules-system docker-airobot-auth docker-airobot-gateway
 }
 

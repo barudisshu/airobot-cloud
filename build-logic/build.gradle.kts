@@ -16,6 +16,7 @@ dependencies {
   implementation(libs.ktlint.gradle.plugin)
   implementation(libs.shadow.gradle.plugin)
   implementation(libs.dokka.gradle.plugin)
+  implementation(libs.jooq.gradle.plugin)
   implementation(libs.kotlin.spring.gradle.plugin)
   implementation(libs.spring.boot.gradle.plugin)
   implementation(libs.spring.dependency.management.gradle.plugin)

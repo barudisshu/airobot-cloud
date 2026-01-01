@@ -17,6 +17,10 @@ dependencyResolutionManagement {
   repositories {
     gradlePluginPortal()
     mavenCentral()
+    maven {
+      url = uri("https://maven.pkg.github.com/alibaba/spring-cloud-alibaba")
+    }
+    mavenLocal()
   }
 }
 
@@ -31,6 +35,7 @@ include(":airobot-common:airobot-common-datascope")
 include(":airobot-common:airobot-common-datasource")
 include(":airobot-common:airobot-common-log")
 include(":airobot-common:airobot-common-redis")
+include(":airobot-common:airobot-common-hazelcast")
 include(":airobot-common:airobot-common-seata")
 include(":airobot-common:airobot-common-security")
 include(":airobot-common:airobot-common-sensitive")
@@ -38,8 +43,13 @@ include(":airobot-common:airobot-common-swagger")
 
 include(":airobot-auth")
 include(":airobot-gateway")
-include(":airobot-modules")
-include(":airobot-visual")
+
+include(":airobot-modules:airobot-file")
+include(":airobot-modules:airobot-gen")
+include(":airobot-modules:airobot-job")
+include(":airobot-modules:airobot-system")
+
+include(":airobot-visual:airobot-monitor")
 
 includeBuild("build-logic")
 

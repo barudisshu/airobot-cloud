@@ -12,8 +12,10 @@ kotlinxDatetime = "0.7.1"
 kotlinxSerializationJSON = "1.9.0"
 kotlinxCoroutines = "1.10.2"
 
-spring-boot = "4.0.0"
+spring-boot = "4.0.1"
 spring-deps = "1.1.7"
+spring-cloud = "4.3.3"
+spring-boot-admin = "3.5.6"
 
 slf4j = "2.0.16"
 log4j = "2.24.3"
@@ -26,18 +28,18 @@ commons-io = "2.19.0"
 commons-lang3 = "3.20.0"
 commons-collections4 = "4.5.0"
 caffeine = "3.1.8"
+jooq = "3.20.10"
 
 tobato = "1.27.2"
 kaptcha = "2.3.3"
-pagehelper-boot = "2.0.0"
 druid = "1.2.23"
 dynamic-ds = "4.3.1"
 velocity = "2.3"
 fastjson = "2.0.57"
 jjwt = "0.9.1"
-minio = "8.2.2"
+minio = "8.6.0"
 poi = "5.5.0"
-springdoc = "1.6.9"
+springdoc = "3.0.0"
 transmittable = "2.14.4"
 
 junit5 = "5.10.0"
@@ -55,6 +57,7 @@ shadow-gradle-plugin = { module = "com.gradleup.shadow:com.gradleup.shadow.gradl
 kotlin-spring-gradle-plugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "kotlin" }
 spring-boot-gradle-plugin = { module = "org.springframework.boot:org.springframework.boot.gradle.plugin", version.ref = "spring-boot" }
 spring-dependency-management-gradle-plugin = { module = "io.spring.dependency-management:io.spring.dependency-management.gradle.plugin", version.ref = "spring-deps" }
+jooq-gradle-plugin = { module = "org.jooq.jooq-codegen-gradle:org.jooq.jooq-codegen-gradle.gradle.plugin", version.ref = "jooq" }
 
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
 kotlinx-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJSON" }
@@ -62,34 +65,50 @@ kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core",
 
 findbugs = { module = "com.google.code.findbugs:jsr305", version.ref = "jsr305" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
-gson = {module = "com.google.code.gson:gson", version.ref = "gson"}
-commons-io = {module = "commons-io:commons-io", version.ref = "commons-io"}
-commons-lang3 = {module = "org.apache.commons:commons-lang3", version.ref = "commons-lang3"}
-commons-collections4 = {module = "org.apache.commons:commons-collections4", version.ref = "commons-collections4"}
-caffeine = {module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine"}
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+commons-io = { module = "commons-io:commons-io", version.ref = "commons-io" }
+commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commons-lang3" }
+commons-collections4 = { module = "org.apache.commons:commons-collections4", version.ref = "commons-collections4" }
+caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine" }
 
+spring-boot-admin-starter-server = { module = "de.codecentric:spring-boot-admin-starter-server", version.ref = "spring-boot-admin" }
 
-spring-boot-starter-validation = {module = "org.springframework.boot:spring-boot-starter-validation"}
-spring-boot-starter-data-redis = {module = "org.springframework.boot:spring-boot-starter-data-redis"}
-spring-boot-starter-autoconfigure = {module = "org.springframework.boot:spring-boot-starter-autoconfigure"}
-spring-boot-starter-actuator = {module = "org.springframework.boot:spring-boot-starter-actuator"}
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-starter-tomcat = { module = "org.springframework.boot:spring-boot-starter-tomcat" }
+spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+spring-boot-starter-aspectj = { module = "org.springframework.boot:spring-boot-starter-aspectj" }
+spring-boot-starter-cache = { module = "org.springframework.boot:spring-boot-starter-cache" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security" }
+spring-boot-starter-data-redis = { module = "org.springframework.boot:spring-boot-starter-data-redis" }
+spring-boot-starter-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-autoconfigure = { module = "org.springframework.boot:spring-boot-autoconfigure" }
 
-spring-cloud-starter-gateway-server-webflux = {module = "org.springframework.cloud:spring-cloud-starter-gateway-server-webflux"}
-spring-cloud-starter-alibaba-nacos-discovery = {module = "com.alibaba.cloud:spring-cloud-starter-alibaba-nacos-discovery"}
-spring-cloud-starter-alibaba-nacos-config = {module = "com.alibaba.cloud:spring-cloud-starter-alibaba-nacos-config"}
-spring-cloud-starter-alibaba-sentinel = {module = "com.alibaba.cloud:spring-cloud-starter-alibaba-sentinel"}
-spring-cloud-starter-openfeign = {module = "org.springframework.cloud:spring-cloud-starter-openfeign"}
-spring-cloud-starter-loadbalancer = {module = "org.springframework.cloud:spring-cloud-starter-loadbalancer"}
+spring-cloud-starter-gateway-server-webflux = { module = "org.springframework.cloud:spring-cloud-starter-gateway-server-webflux" }
+spring-cloud-starter-gateway-server-webmvc = { module = "org.springframework.cloud:spring-cloud-starter-gateway-server-webmvc"}
+spring-cloud-starter-alibaba-nacos-discovery = { module = "com.alibaba.cloud:spring-cloud-starter-alibaba-nacos-discovery" }
+spring-cloud-starter-alibaba-nacos-config = { module = "com.alibaba.cloud:spring-cloud-starter-alibaba-nacos-config" }
+spring-cloud-starter-alibaba-sentinel = { module = "com.alibaba.cloud:spring-cloud-starter-alibaba-sentinel" }
+spring-cloud-starter-openfeign = { module = "org.springframework.cloud:spring-cloud-starter-openfeign" }
+spring-cloud-starter-loadbalancer = { module = "org.springframework.cloud:spring-cloud-starter-loadbalancer" }
 
-fastjson2 = {module = "com.alibaba.fastjson2:fastjson2", version.ref = "fastjson"}
-fastdfs-client = {module = "com.github.tobato:fastdfs-client", version.ref = "tobato"}
-springdoc = {module = "org.springdoc:springdoc-openapi-ui", version.ref = "springdoc"}
-kaptcha = {module = "pro.fessional:kaptcha", version.ref = "kaptcha"}
-pagehelper = {module = "com.github.pagehelper:pagehelper-spring-boot-starter", version.ref = "pagehelper-boot"}
-poi-ooxml = {module = "org.apache.poi:poi-ooxml", version.ref = "poi"}
-velocity = {module = "org.apache.velocity:velocity-engine-core", version.ref = "velocity"}
-jjwt = {module = "io.jsonwebtoken:jjwt", version.ref = "jjwt"}
-transmittable = {module = "com.alibaba:transmittable-thread-local", version.ref = "transmittable"}
+spring-cloud-alibaba-sentinel-gateway = { module = "com.alibaba.cloud:spring-cloud-alibaba-sentinel-gateway" }
+spring-cloud-loadbalancer = { module = "org.springframework.cloud:spring-cloud-loadbalancer" }
+sentinel-datasource-nacos = { module = "com.alibaba.csp:sentinel-datasource-nacos" }
+
+validation-api = { module = "jakarta.validation:jakarta.validation-api" }
+springdoc = { module = "org.springdoc:springdoc-openapi-starter-webflux-ui", version.ref = "springdoc" }
+
+fastjson2 = { module = "com.alibaba.fastjson2:fastjson2", version.ref = "fastjson" }
+fastdfs-client = { module = "com.github.tobato:fastdfs-client", version.ref = "tobato" }
+kaptcha = { module = "pro.fessional:kaptcha", version.ref = "kaptcha" }
+poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi" }
+velocity-engine-core = { module = "org.apache.velocity:velocity-engine-core", version.ref = "velocity" }
+jjwt = { module = "io.jsonwebtoken:jjwt", version.ref = "jjwt" }
+minio = { module = "io.minio:minio", version.ref = "minio" }
+transmittable = { module = "com.alibaba:transmittable-thread-local", version.ref = "transmittable" }
 
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit5" }
 junit-jupiter-params = { module = "org.junit.jupiter:junit-jupiter-params", version.ref = "junit5" }

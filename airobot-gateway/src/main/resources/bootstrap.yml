@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+  application:
+    name: airobot-gateway
+  main:
+    web-application-type: reactive
+  threads:
+    virtual:
+      enabled: true
+  profiles:
+    active: dev
+  cache:
+    type: caffeine
+    caffeine:
+      spec: initialCapacity=10,maximumSize=1000,expireAfterAccess=10m
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+      config:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        file-extension: yml
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+    sentinel:
+      eager: true
+      transport:
+        dashboard: ${SENTINEL_ADDR:127.0.0.1:8718}
+      datasource:
+        ds1:
+          nacos:
+            server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+            data-id: sentinel-${spring.profiles.active}-gateway
+            group-id: DEFAULT_GROUP
+            data-type: json
+            rule-type: gw-flow

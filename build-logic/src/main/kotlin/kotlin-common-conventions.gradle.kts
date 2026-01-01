@@ -15,7 +15,9 @@ plugins {
   jacoco
   `maven-publish`
   kotlin("jvm")
+  kotlin("plugin.spring")
   id("org.jetbrains.dokka")
+  id("org.jooq.jooq-codegen-gradle")
   id("org.springframework.boot")
   id("io.spring.dependency-management")
   id("org.jlleitschuh.gradle.ktlint")
@@ -26,9 +28,19 @@ group = "com.aitoys.mgt"
 version = "1.0.0"
 
 dependencyManagement {
+  repositories {
+    mavenCentral()
+    maven {
+      url = uri("https://maven.pkg.github.com/alibaba/spring-cloud-alibaba")
+      credentials {
+        username = System.getenv("GITHUB_ACTOR")
+        password = System.getenv("GITHUB_TOKEN")
+      }
+    }
+  }
   imports {
     mavenBom("org.springframework.cloud:spring-cloud-dependencies:2025.1.0")
-    mavenBom("com.alibaba.cloud:spring-cloud-alibaba-dependencies:2025.0.0.0")
+    mavenBom("com.alibaba.cloud:spring-cloud-alibaba-dependencies:2025.1.0.0-SNAPSHOT")
   }
 }
 
